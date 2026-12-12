@@ -1,0 +1,31 @@
+# Copy to config.toml and describe your own store. Nothing else in the code is store-specific.
+
+[store]
+description = "an online store that ships across the US"
+
+# The themes the classifier may tag. Keep them specific enough to act on:
+# "shipping_damage" tells someone what to fix, "shipping" does not.
+themes = [
+  "product_quality", "packaging", "shipping_speed", "shipping_damage",
+  "customer_service", "pricing", "selection", "website_ux", "gift", "repeat_buyer",
+]
+
+[models]
+# Which model tags reviews:
+#   "claude"  a JSON prompt to Claude (needs ANTHROPIC_API_KEY)
+#   "jev"     TypeSafe's Jev, typed answers with confidence scores (needs TYPESAFE_API_KEY, pip install typesafe-sdk)
+backend = "claude"
+classify = "claude-haiku-5-5"    # cheap and fast, fine for tagging
+jev = "jev-latest"
+replies = "claude-sonnet-5-5"    # better prose for public replies
+
+[replies]
+support_line = "our support team at support@example.com"   # brand-scan: allow
+rules = [
+  "Only mention products or details the customer actually wrote about. Never guess what they bought.",
+  "Warm and conversational, 1 to 3 sentences, about 60 words at most.",
+  "Thank the customer by first name when it is available.",
+  "No em dashes.",
+  "Close on the customer's success with the product, not on another purchase.",
+  "On mixed or negative reviews: name the specific issue, do not get defensive, offer to continue privately via the support line, and never promise a refund in public.",
+]

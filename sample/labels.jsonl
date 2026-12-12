@@ -1,0 +1,34 @@
+{"id": "R1001", "sentiment": "positive", "themes": ["product_quality", "packaging"], "urgency": "low", "quote_worthy": true}
+{"id": "R1002", "sentiment": "positive", "themes": ["product_quality"], "urgency": "low", "quote_worthy": false}
+{"id": "R1003", "sentiment": "negative", "themes": ["shipping_speed", "product_quality"], "urgency": "medium", "quote_worthy": false}
+{"id": "R1004", "sentiment": "mixed", "themes": ["product_quality", "shipping_speed"], "urgency": "low", "quote_worthy": false}
+{"id": "R1005", "sentiment": "positive", "themes": ["gift"], "urgency": "low", "quote_worthy": true}
+{"id": "R1006", "sentiment": "negative", "themes": ["shipping_damage"], "urgency": "high", "quote_worthy": false}
+{"id": "R1007", "sentiment": "positive", "themes": ["repeat_buyer", "product_quality"], "urgency": "low", "quote_worthy": true}
+{"id": "R1008", "sentiment": "neutral", "themes": ["product_quality"], "urgency": "low", "quote_worthy": false}
+{"id": "R1009", "sentiment": "positive", "themes": ["pricing", "product_quality"], "urgency": "low", "quote_worthy": false}
+{"id": "R1010", "sentiment": "positive", "themes": ["customer_service"], "urgency": "low", "quote_worthy": true}
+{"id": "R1011", "sentiment": "mixed", "themes": ["website_ux", "product_quality"], "urgency": "medium", "quote_worthy": false}
+{"id": "R1012", "sentiment": "positive", "themes": ["selection"], "urgency": "low", "quote_worthy": false}
+{"id": "R1013", "sentiment": "neutral", "themes": [], "urgency": "low", "quote_worthy": false}
+{"id": "R1014", "sentiment": "positive", "themes": ["packaging", "product_quality"], "urgency": "low", "quote_worthy": true}
+{"id": "R2001", "sentiment": "positive", "themes": ["product_quality"], "urgency": "low", "quote_worthy": false}
+{"id": "R2002", "sentiment": "mixed", "themes": ["shipping_damage", "packaging"], "urgency": "medium", "quote_worthy": false}
+{"id": "R2003", "sentiment": "positive", "themes": ["gift"], "urgency": "low", "quote_worthy": true}
+{"id": "R2004", "sentiment": "negative", "themes": ["shipping_damage", "customer_service"], "urgency": "high", "quote_worthy": false}
+{"id": "R2005", "sentiment": "mixed", "themes": ["shipping_speed", "customer_service"], "urgency": "medium", "quote_worthy": false}
+{"id": "R2006", "sentiment": "positive", "themes": ["shipping_speed"], "urgency": "low", "quote_worthy": false}
+{"id": "R2007", "sentiment": "mixed", "themes": ["product_quality"], "urgency": "medium", "quote_worthy": false}
+{"id": "R2008", "sentiment": "positive", "themes": ["repeat_buyer", "product_quality"], "urgency": "low", "quote_worthy": true}
+{"id": "R2009", "sentiment": "mixed", "themes": ["pricing", "product_quality"], "urgency": "low", "quote_worthy": false}
+{"id": "R2010", "sentiment": "negative", "themes": ["shipping_damage", "packaging"], "urgency": "high", "quote_worthy": false}
+{"id": "R2011", "sentiment": "positive", "themes": ["customer_service", "selection"], "urgency": "low", "quote_worthy": true}
+{"id": "R2012", "sentiment": "positive", "themes": ["product_quality", "pricing"], "urgency": "low", "quote_worthy": false}
+{"id": "R2013", "sentiment": "mixed", "themes": ["shipping_speed", "product_quality"], "urgency": "low", "quote_worthy": false}
+{"id": "R2014", "sentiment": "negative", "themes": ["customer_service", "product_quality"], "urgency": "high", "quote_worthy": false}
+{"id": "R2015", "sentiment": "positive", "themes": ["product_quality"], "urgency": "low", "quote_worthy": true}
+{"id": "R2016", "sentiment": "negative", "themes": ["website_ux"], "urgency": "medium", "quote_worthy": false}
+{"id": "R2017", "sentiment": "positive", "themes": ["customer_service", "product_quality"], "urgency": "low", "quote_worthy": false}
+{"id": "R2018", "sentiment": "mixed", "themes": ["shipping_damage", "customer_service"], "urgency": "low", "quote_worthy": false}
+{"id": "R2019", "sentiment": "positive", "themes": ["selection", "website_ux"], "urgency": "low", "quote_worthy": false}
+{"id": "R2020", "sentiment": "negative", "themes": ["gift", "shipping_damage"], "urgency": "high", "quote_worthy": false}

@@ -1,0 +1,35 @@
+id,date,rating,title,body,author,replied
+R1001,2026-10-02,5,Better than in stores,"Three products, better quality than anything I found in stores. Each one was wrapped in tissue like a gift.",Maya L.,yes
+R1002,2026-10-03,5,Great,"Great products, thanks.",Tom R.,yes
+R1003,2026-10-05,2,Took two weeks,"Ordered on the 20th, it sat in a warehouse for nine days. The product arrived but the box was barely holding together.",Priya S.,yes
+R1004,2026-10-06,4,"Lovely, slow shipping",The product is beautiful. Shipping took longer than promised though.,Jon P.,no
+R1005,2026-10-08,5,Perfect gift,Sent one to my mom for her birthday. She called me in tears. The gift note was handwritten!,Alicia M.,yes
+R1006,2026-10-10,1,"Box crushed, product broken",The box was crushed on one side and the product was snapped in half. I want a replacement or my money back.,Derek W.,yes
+R1007,2026-10-12,5,Third order this year,Third order this year and every product has held up. You have a customer for life.,Sam K.,yes
+R1008,2026-10-14,3,Fine,"Product was ok, smaller than the photo.",Lena B.,no
+R1009,2026-10-17,4,Good prices,Cheaper than my local store and the products look solid.,Raj T.,no
+R1010,2026-10-19,5,Support fixed it fast,One product arrived damaged. I sent a photo and support shipped a new one the same day. That is how it should work.,Nina G.,yes
+R1011,2026-10-22,2,Checkout kept failing,"Took four tries to check out, the discount code kept erroring. Products were fine once they came.",Chris D.,no
+R1012,2026-10-25,5,So many options,Found three versions nobody else carries.,Grace H.,yes
+R1013,2026-10-28,4,Nice,Arrived ok.,Ben A.,yes
+R1014,2026-10-30,5,Packed like treasure,Each item was wrapped and taped so nothing even rattled. Everything looks brand new.,Ivy C.,yes
+R2001,2026-11-01,5,Better than expected,The product is great quality and exactly like the photo. Already using it.,Omar F.,no
+R2002,2026-11-02,4,"Product great, box wasn't",The product made it but the box was soaked and torn open. Lucky it survived.,Hannah V.,no
+R2003,2026-11-03,5,Holiday gift hit,Ordered a holiday gift and it arrived wrapped with a little ribbon. Adorable.,Leo S.,no
+R2004,2026-11-04,1,"Broken on arrival, no answer",Two of my three products were broken when they arrived. I emailed twice and nobody has answered in a week. Disputing the charge if I don't hear back.,Karen O.,no
+R2005,2026-11-05,4,Arrived late,Good products but they showed up a week after the date I needed them. Communication was poor.,Marcus J.,no
+R2006,2026-11-06,5,Fast,"Ordered Monday, using it Thursday. Impressive.",Sofia R.,no
+R2007,2026-11-07,3,Mixed bag,"Two products great, one looks worn. Not sure it will last.",Paul N.,no
+R2008,2026-11-08,5,My go-to shop,Fourth order. Every single product has held up. I stopped shopping anywhere else.,Ella W.,no
+R2009,2026-11-09,4,Love it but pricey shipping,The product is gorgeous but shipping cost almost as much as the product.,Victor C.,no
+R2010,2026-11-10,2,Smashed in transit,The product shattered in transit. Pieces everywhere. The rest of the order is ok-ish.,Rita M.,no
+R2011,2026-11-12,5,Helpful advice,Support helped me pick the right product for my needs and it is perfect.,Ahmed Z.,no
+R2012,2026-11-13,4,Good,"Good products, good price.",Julia T.,no
+R2013,2026-11-15,5,"Slow, but worth it","Shipping was slow and tracking never updated, but the products are perfect.",Noah B.,no
+R2014,2026-11-16,1,Wrong product sent,I ordered one color and got another. Second time this happened. I want this fixed now.,Laura E.,no
+R2015,2026-11-18,5,Grandma approved,My 85 year old grandmother says this is the best product she has bought in decades.,Ian G.,no
+R2016,2026-11-19,3,Website confusing,Hard to tell which products are in stock. Ordered something that then got cancelled.,Zoe K.,no
+R2017,2026-11-21,5,Excellent,Excellent service and products.,Max H.,no
+R2018,2026-11-23,4,Damaged but replaced,"One product broke in the box. They replaced it, but I waited another week to use it.",Clara P.,no
+R2019,2026-11-25,5,Huge selection,Finally found exactly what I was looking for. The size guide on the page was useful too.,Diego A.,no
+R2020,2026-11-27,2,Gift arrived damaged,Sent as a gift and my friend said it arrived damaged. Embarrassing.,Fiona L.,no
