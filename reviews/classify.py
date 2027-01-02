@@ -134,7 +134,8 @@ def claude_labeler(cfg: Config, complete: Callable[..., str] | None = None) -> L
     if complete is None:
         from .llm import complete
     prompt = system_prompt(cfg)
-    return lambda r: parse(complete(cfg.classify_model, prompt, r.as_prompt(), max_tokens=300), cfg.themes)
+    # The JSON is under 300 tokens; the rest is room for thinking, which counts toward the limit.
+    return lambda r: parse(complete(cfg.classify_model, prompt, r.as_prompt(), max_tokens=4000), cfg.themes)
 
 
 # --- jev: typed questions ------------------------------------------------------

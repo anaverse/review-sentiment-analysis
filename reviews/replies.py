@@ -43,7 +43,8 @@ def draft(reviews: list[Review], labels: dict[str, dict], cfg: Config,
         user = f"Customer first name: {r.author.split()[0] if r.author else 'unknown'}\n" \
                f"Sentiment: {lab.get('sentiment', 'unknown')}\n{r.as_prompt()}"
         try:
-            text = complete(cfg.reply_model, prompt, user, max_tokens=250)
+            # A reply is under 250 tokens; the rest is room for thinking, which counts toward the limit.
+            text = complete(cfg.reply_model, prompt, user, max_tokens=8000)
         except Exception as e:
             log.warning("review %s skipped: %s", r.id, e)
             failed += 1

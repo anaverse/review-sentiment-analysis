@@ -1,13 +1,15 @@
 """Offline tests: the LLM is replaced by a stub, so no API key is needed."""
 import importlib.util
 import json
+import sys
 import tempfile
 import unittest
 from datetime import date
 from pathlib import Path
 from types import SimpleNamespace as NS
+from unittest import mock
 
-from reviews import classify, config, replies, report
+from reviews import classify, config, llm, replies, report
 from reviews.data import Review, load_labels, load_reviews
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -111,6 +113,71 @@ class Jev(unittest.TestCase):
         self.assertIn("[stars: 4]", sent["state"])
         self.assertEqual(set(sent["questions"]) - {f"theme:{t}" for t in CFG.themes},
                          {"sentiment", "urgency", "quote_worthy"})
+
+
+# What an SDK reply looks like: a list of typed blocks, where a thinking block has no `.text`.
+THINKING = NS(type="thinking", thinking="", signature="sig")
+
+
+def text_block(text):
+    return NS(type="text", text=text)
+
+
+def fake_anthropic(create):
+    """Stand in for the SDK: `create` gets the request's keyword arguments and returns a reply."""
+    client = NS(messages=NS(create=create))
+    return mock.patch.dict(sys.modules, {"anthropic": NS(Anthropic=lambda: client)})
+
+
+def reply(*blocks, stop_reason="end_turn"):
+    return lambda **kw: NS(content=list(blocks), stop_reason=stop_reason)
+
+
+def thinks_first(answer, answer_tokens, thinking_tokens=3000):
+    """A model whose thinking uses up part of max_tokens before the answer starts."""
+    def create(**kw):
+        if kw["max_tokens"] < thinking_tokens + answer_tokens:
+            return NS(content=[THINKING], stop_reason="max_tokens")
+        return NS(content=[THINKING, text_block(answer)], stop_reason="end_turn")
+    return create
+
+
+class Llm(unittest.TestCase):
+    def setUp(self):
+        env = mock.patch.dict("os.environ", {"ANTHROPIC_API_KEY": "test"})
+        env.start()
+        self.addCleanup(env.stop)
+
+    def test_plain_reply(self):
+        with fake_anthropic(reply(text_block("Hello."))):
+            self.assertEqual(llm.complete("m", "s", "u"), "Hello.")
+
+    def test_skips_thinking_and_joins_the_text_blocks(self):
+        with fake_anthropic(reply(THINKING, text_block("Hello "), text_block("there."))):
+            self.assertEqual(llm.complete("m", "s", "u"), "Hello there.")
+
+    def test_cut_off_reply_names_the_limit(self):
+        for blocks in ([THINKING], [THINKING, text_block("Half an ans")]):
+            with self.subTest(blocks=len(blocks)), fake_anthropic(reply(*blocks, stop_reason="max_tokens")):
+                with self.assertRaisesRegex(ValueError, "max_tokens"):
+                    llm.complete("m", "s", "u")
+
+    def test_refused_or_empty_reply_names_the_stop_reason(self):
+        for blocks, stop in (([], "refusal"), ([text_block("I can")], "refusal"), ([THINKING], "end_turn")):
+            with self.subTest(stop=stop, blocks=len(blocks)), fake_anthropic(reply(*blocks, stop_reason=stop)):
+                with self.assertRaisesRegex(ValueError, stop):
+                    llm.complete("m", "s", "u")
+
+    def test_classify_limit_leaves_room_for_thinking(self):
+        answer = '{"sentiment":"positive","themes":[],"urgency":"low","quote_worthy":false}'
+        with fake_anthropic(thinks_first(answer, 300)):
+            self.assertEqual(classify.claude_labeler(CFG)(review("a", 5, "great"))["sentiment"], "positive")
+
+    def test_reply_limit_leaves_room_for_thinking(self):
+        with fake_anthropic(thinks_first("Thanks Sam!", 250)):
+            md, written, failed = replies.draft([review("a", 5, "great")], {}, CFG)
+        self.assertEqual((written, failed), (1, 0))
+        self.assertIn("Thanks Sam!", md)
 
 
 class Report(unittest.TestCase):
